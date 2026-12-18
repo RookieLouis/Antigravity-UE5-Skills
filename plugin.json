@@ -1,0 +1,17 @@
+{
+  "name": "antigravity-ue5-skills",
+  "displayName": "Antigravity-UE5-Skills",
+  "version": "1.0.0",
+  "description": "UE5 Gameplay 架构设计与 Epic UE 5.8 C++ 编码规范 Antigravity 插件：内置 ue5-architecture 与 ue5-epic-cpp-standard 两个中文技能，以及对应的协作流程、项目约定与规范优先级规则。",
+  "author": {
+    "name": "RookieLouis",
+    "url": "https://github.com/RookieLouis"
+  },
+  "repository": "https://github.com/RookieLouis/Antigravity-UE5-Skills",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "帮我规划这个 UE5 新系统的架构与组件职责划分",
+    "按 Epic C++ 规范审查这段 Unreal C++ 代码与生命周期",
+    "帮我规划 Content 目录结构并规范新增资产命名"
+  ]
+}
