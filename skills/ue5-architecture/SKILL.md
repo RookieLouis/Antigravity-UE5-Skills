@@ -90,4 +90,4 @@ description: 为 Unreal Engine 5 C++/Blueprint 项目设计、重构或审查 Ga
 - **Reference 覆盖缺口与过时措辞**：高频现代 UE 架构主题（如 Enhanced Input、UMG MVVM、GAS 选型边界、World Partition）缺少决策参考，或参考文档中的工具名称、引擎版本引用已过时。
 - **跨 Skill 协作边界与规则冲突**：与 `ue5-epic-cpp-standard`、`unreal-workflow` 或插件 `rules/AGENTS.md` 存在触发条件重叠、规则冲突或知识割裂。
 
-**闭环要求**：每条注明「类型与涉及文件/章节、实测现象与依据、可落地改法」；**未经用户同意不擅自修改插件或 Skill 文件**。经用户确认后，先备份受影响原文件至 `<backup-root>\<月份>月\<task>\<timestamp>\`，再做最小精准更新并校验相对链接，同时提醒是否同步本机源码仓库（如 `Antigravity-UE5-Skills`），并在下次架构设计或迁移实践中复验闭环。
+**闭环要求**：对于**已实测确认的 UE 版本/迁移坑点与文档缺口**，默认**无需先确认**，直接执行「先备份受影响原文件至 `D:\02 GameDev\03_Backup\Aura\<月份>月\<task>\<timestamp>\` → 精准落地更新并校验相对链接 → 同步并推送本机源码仓库（`Antigravity-UE5-Skills`，注意脱敏）→ 在回复末尾 `## Skill 与工具流程改进建议` 汇报落地与 Commit → 下次架构设计或迁移实践中复验」；涉及结构性重构或规则大改时仍先上报待用户确认。

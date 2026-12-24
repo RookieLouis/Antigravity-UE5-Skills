@@ -243,4 +243,4 @@ description: "编写、修改、重构、Debug、Review 或解释 Unreal Engine 
 - **摘要偏差与项目约定冲突**：速查规则与原文快照存在偏差，或本 Skill 内部/与 `rules/AGENTS.md` 的项目约定出现张力（例如注释详略尺度、新 API 推荐写法）。
 - **资产命名与跨 Skill 缺口**：`references/asset-naming-guide.md` 遗漏高频新资产前缀，或与 `ue5-architecture` / `unreal-workflow` 协作时出现职责模糊或流程绕路。
 
-**闭环要求**：每条注明「类型与涉及文件/章节、实测依据、可落地改法」；**未经用户同意不擅自修改插件或 Skill 文件**。经用户确认后，先备份受影响原文件至 `<backup-root>\<月份>月\<task>\<timestamp>\`，再实施最小精准更新并校验原文行号索引与链接，同时提醒是否同步本机源码仓库（如 `Antigravity-UE5-Skills`），并在下次 C++ / 命名实践中复验闭环。
+**闭环要求**：对于**已实测确认的新坑点、版本偏差与速查缺口**，默认**无需先确认**，直接执行「先备份受影响原文件至 `D:\02 GameDev\03_Backup\Aura\<月份>月\<task>\<timestamp>\` → 精准落地更新并校验原文行号索引与链接 → 同步并推送本机源码仓库（`Antigravity-UE5-Skills`，注意脱敏）→ 在回复末尾 `## Skill 与工具流程改进建议` 汇报落地与 Commit → 下次 C++ / 命名实践中复验」；涉及规范大改或结构性调整时仍先上报待用户确认。
