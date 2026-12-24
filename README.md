@@ -4,7 +4,7 @@
 
 ## 中文说明
 
-**Antigravity-UE5-Skills** 是一个面向 [Google Antigravity](https://antigravity.google/) 的全局/工作区插件包，将 [RookieLouis/ue5-skills](https://github.com/RookieLouis/ue5-skills) 封装为可直接启停的 Antigravity 原生插件，整合了 **UE5 Gameplay 架构设计**、**Epic UE 5.8 C++ 编码规范与资产命名** 两项核心技能，以及配套的常驻协作规则（`rules/AGENTS.md`）。
+**Antigravity-UE5-Skills** 是一个面向 [Google Antigravity](https://antigravity.google/) 的全局/工作区插件包，将 [RookieLouis/ue5-skills](https://github.com/RookieLouis/ue5-skills) 封装为可直接启停的 Antigravity 原生插件，整合了 **UE5 Gameplay 架构设计**、**Epic UE 5.9 C++ 编码规范与资产命名** 两项核心技能，以及配套的常驻协作规则（`rules/AGENTS.md`）。
 
 可与 [Antigravity-Aura](https://github.com/RookieLouis/Antigravity-Aura) 独立并行使用：`Antigravity-Aura` 负责本地 UE 编辑器 / MCP 工具链连接与操作红线，`Antigravity-UE5-Skills` 专注 Gameplay 架构设计、目录规划与 C++ 代码质量，互不覆盖、按需开关。
 
@@ -13,8 +13,8 @@
 | 组件 | 路径 | 说明 |
 | --- | --- | --- |
 | `ue5-architecture` | [skills/ue5-architecture/SKILL.md](skills/ue5-architecture/SKILL.md) | UE5 C++ / 纯 Blueprint 项目的 Gameplay 架构设计、组件职责边界、跨系统通信、数据驱动、Object Pooling、Blueprint → C++ 迁移与 Content 目录规划（含 11 份按需加载 `references/`）。 |
-| `ue5-epic-cpp-standard` | [skills/ue5-epic-cpp-standard/SKILL.md](skills/ue5-epic-cpp-standard/SKILL.md) | 按 Epic UE 5.8 C++ Coding Standard 编写、重构、Debug 与 Review UE C++，附带原文行号索引与 Content 资产命名指南（含 `Epic_CPP_Coding_Standard.md` 原文快照与 `asset-naming-guide.md`）。 |
-| 协作与优先级规则 | [rules/AGENTS.md](rules/AGENTS.md) | 插件启用时自动生效：定义优雅实现原则、技能触发边界、先设计后编码协作流程、项目约定与 1–4 级规范优先级。 |
+| `ue5-epic-cpp-standard` | [skills/ue5-epic-cpp-standard/SKILL.md](skills/ue5-epic-cpp-standard/SKILL.md) | 按 Epic UE 5.9 C++ Coding Standard 编写、重构、Debug 与 Review UE C++，附带原文行号索引与 Content 资产命名指南（含 `Epic_CPP_Coding_Standard.md` 原文快照与 `asset-naming-guide.md`）。 |
+| 协作与优先级规则 | [rules/AGENTS.md](rules/AGENTS.md) | 插件启用时自动生效：定义最佳实践原则、技能触发边界、先设计后编码协作流程、项目约定、1–4 级规范优先级与实践改进持续迭代闭环。 |
 
 ### 安装到 Antigravity
 
@@ -73,7 +73,7 @@ Antigravity-UE5-Skills/
 **Antigravity-UE5-Skills** is a native [Google Antigravity](https://antigravity.google/) plugin packaging [RookieLouis/ue5-skills](https://github.com/RookieLouis/ue5-skills) as a single toggleable bundle. It ships two Unreal Engine 5 skills together with an always-on `rules/AGENTS.md` defining collaboration boundaries, project conventions, and rule precedence:
 
 - **`ue5-architecture`**: Gameplay architecture design, refactor, and review for both C++ and Blueprint-only UE5 projects — covering Actor/Component/Subsystem responsibilities, communication patterns, data-driven design, C++/Blueprint boundaries, BP-to-C++ migration, and Content directory organization.
-- **`ue5-epic-cpp-standard`**: UE C++ authoring and code review anchored to the Epic UE 5.8 C++ Coding Standard (with line-indexed lookup into the bundled verbatim reference snapshot) plus a Content asset naming guide.
+- **`ue5-epic-cpp-standard`**: UE C++ authoring and code review anchored to the Epic UE 5.9 C++ Coding Standard (with line-indexed lookup into the bundled verbatim reference snapshot) plus a Content asset naming guide.
 - **`rules/AGENTS.md`**: Active whenever the plugin is enabled; enforces design-before-code collaboration, trigger boundaries, anti-overengineering rules, and rule priority.
 
 Designed to work cleanly alongside [Antigravity-Aura](https://github.com/RookieLouis/Antigravity-Aura) with an independent lifecycle.
@@ -95,5 +95,5 @@ Or install per-workspace at `.agents/plugins/antigravity-ue5-skills`.
 ## Attribution & License
 
 - Plugin packaging, rules, and custom skill content are licensed under the **MIT License** — see [LICENSE](LICENSE).
-- `skills/ue5-epic-cpp-standard/references/Epic_CPP_Coding_Standard.md` is a verbatim reference snapshot of Epic Games' [Unreal Engine 5.8 C++ Coding Standard](https://dev.epicgames.com/documentation/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine?application_version=5.8). All rights to Epic Games' documentation belong to Epic Games, Inc.
+- `skills/ue5-epic-cpp-standard/references/Epic_CPP_Coding_Standard.md` is a verbatim reference snapshot of Epic Games' [Unreal Engine 5.9 C++ Coding Standard](https://dev.epicgames.com/documentation/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine?application_version=5.9). All rights to Epic Games' documentation belong to Epic Games, Inc.
 - `skills/ue5-architecture/references/balancing-cpp-blueprint.md` references Epic Games' [Balancing Blueprint and C++](https://dev.epicgames.com/documentation/unreal-engine/balancing-blueprint-and-cplusplus?application_version=4.27#architecturenotes) documentation combined with project conventions.

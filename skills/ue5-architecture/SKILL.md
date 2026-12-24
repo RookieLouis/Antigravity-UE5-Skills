@@ -81,3 +81,13 @@ description: 为 Unreal Engine 5 C++/Blueprint 项目设计、重构或审查 Ga
 - 让 Widget、表现层 Blueprint 或具体内容 BP 子类（如某个敌人/武器 BP）绕过所属权威层改写核心规则或维护第二份真实状态；纯 Blueprint 项目的 BP Component 可以承担权威层。不要让作为静态配置的 DataAsset 承载运行时可变的库存、角色等状态。
 - 通过 `check` 处理玩家输入等可恢复错误，或通过静默 `if` 吞掉重要 invariant 失败。
 - 未检查现有 Plugin/Blueprint 便断言某个架构已经存在或已经验证。
+
+## 实践改进上报与持续迭代闭环
+
+在架构设计、重构、BP → C++ 迁移、Content 目录规划或架构 Review 实践中，若发现以下任一可改善项，**必须在回复末尾单列 `## Skill 与工具流程改进建议` 小节主动上报**（与同会话其他自定义 Skill 合并输出；无真实问题则省略，绝不硬凑）：
+
+- **UE 版本实测坑点**：新踩出的引擎行为、BP → C++ 迁移陷阱（如 CoreRedirects 限制、模块拆分、Enum/Struct 兼容、Tick/生命周期变化）或新版本 API 变化，适合沉淀进 `references/bp-to-cpp-migration.md` 或 `references/ue5-implementation.md`。
+- **Reference 覆盖缺口与过时措辞**：高频现代 UE 架构主题（如 Enhanced Input、UMG MVVM、GAS 选型边界、World Partition）缺少决策参考，或参考文档中的工具名称、引擎版本引用已过时。
+- **跨 Skill 协作边界与规则冲突**：与 `ue5-epic-cpp-standard`、`unreal-workflow` 或插件 `rules/AGENTS.md` 存在触发条件重叠、规则冲突或知识割裂。
+
+**闭环要求**：每条注明「类型与涉及文件/章节、实测现象与依据、可落地改法」；**未经用户同意不擅自修改插件或 Skill 文件**。经用户确认后，先备份受影响原文件至 `<backup-root>\<月份>月\<task>\<timestamp>\`，再做最小精准更新并校验相对链接，同时提醒是否同步本机源码仓库（如 `Antigravity-UE5-Skills`），并在下次架构设计或迁移实践中复验闭环。

@@ -1,6 +1,6 @@
 # Coding Standard
 
-> Source: [Epic Games — Unreal Engine 5.8 Documentation](https://dev.epicgames.com/documentation/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine)  
+> Source: [Epic Games — Unreal Engine 5.9 Documentation](https://dev.epicgames.com/documentation/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine?application_version=5.9)  
 
 ## Table of Contents
 
@@ -1043,7 +1043,7 @@ You can use namespaces to organize your classes, functions and variables where a
 
 - Modules have Private and Public source directories.
   
-  - Any definitions that are needed by other modules must be in headers in the Public directory. Everything else should be in the Private directory. In older Unreal modules, these directories may still be called "Src" and "Inc", but those directories are meant to separate private and public code in the same way, and are not meant to separate header files from source files.
+  - Any definitions that are needed by other modules must be in headers in the Public directory. Everything else should be in the Private directory. In older Unreal Engine modules, these directories may still be called "Src" and "Inc", but those directories are meant to separate private and public code in the same way, and are not meant to separate header files from source files.
 
 - Don't worry about setting up your headers for precompiled header generation.
   

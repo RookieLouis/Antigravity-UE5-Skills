@@ -2,7 +2,7 @@
 
 ## Engine 优先
 
-- 尊重项目实际 UE 版本、模块和 C++ 标准。面向 UE5.8 开发时仍应核实本机引擎源码/官方 API，尤其是 Plugin、Experimental / Beta 功能。
+- 尊重项目实际 UE 版本、模块和 C++ 标准。面向 UE 5.8 / 5.9 开发时仍应核实本机引擎源码/官方 API，尤其是 Plugin、Experimental / Beta 功能。
 - 优先使用 UE 原生 `AActor`、`UActorComponent`、`UObject`、`USTRUCT`、`UInterface`、`Delegate`、`Subsystem`、`DataAsset`、`DataTable` 和反射宏；不照搬与 UE 生命周期冲突的传统 C++ 框架。
 - 修改 Build.cs 依赖要有理由；避免为了一个小功能造成循环模块依赖。
 - 不为了“统一”把所有 `Tick` 改成事件；检查实时连续更新需求。相反，状态变化通知通常不应靠每帧轮询。
@@ -49,6 +49,6 @@ if (!IsValid(ItemDefinition))
 
 ## 与 AI 编辑器工具协作
 
-- 如果 Aura Editor Agent、Python、MCP 能访问 UE Editor，可核实 Blueprint Class、Asset、DataTable Schema、引用关系和编辑配置再动手。
+- 若环境已接入本地 UE Editor MCP / Python 工具（如 `unreal-workflow`），优先只读核实 Blueprint Class、Asset、DataTable Schema、引用关系和编辑配置再动手。
 - 工具不可用时只输出可执行的 Editor 操作清单或说明哪些部分需人工检查；不得假装已经打开 Editor 修改过资产。
 - 对从 Fab 获取的系统尽量在边界增加 Adapter/独立 C++ Layer，记录 Vendor 升级和蓝图引用迁移成本。

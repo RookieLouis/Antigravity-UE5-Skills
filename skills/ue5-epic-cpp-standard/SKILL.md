@@ -1,20 +1,20 @@
 ---
 name: ue5-epic-cpp-standard
-description: "编写、修改、重构、Debug、Review 或解释 Unreal Engine C++ 时，按 Epic UE5.8 C++ Coding Standard 检查代码规范；规划、命名或审查 UE 资产名称和前缀时，使用资产命名指南。纯 Blueprint 节点配置或美术调整且不涉及资产命名时不要自动使用；Gameplay 架构和 Content 目录组织使用 ue5-architecture。"
+description: "编写、修改、重构、Debug、Review 或解释 Unreal Engine C++ 时，按 Epic UE5.9 C++ Coding Standard 检查代码规范；规划、命名或审查 UE 资产名称和前缀时，使用资产命名指南。纯 Blueprint 节点配置或美术调整且不涉及资产命名时不要自动使用；Gameplay 架构和 Content 目录组织使用 ue5-architecture。"
 ---
 
 # UE5 Epic C++ Coding Standard
 
 ## 目标与适用范围
 
-本 Skill 用于 Unreal Engine C++ 的编写、修改、重构、Debug、Code Review 和代码讲解，以 `references/Epic_CPP_Coding_Standard.md`（Epic UE5.8 C++ Coding Standard 导出副本）为规范依据。不要把一般性编程建议、项目约定或个人习惯冒充 Epic 原文规定。
+本 Skill 用于 Unreal Engine C++ 的编写、修改、重构、Debug、Code Review 和代码讲解，以 `references/Epic_CPP_Coding_Standard.md`（Epic UE5.9 C++ Coding Standard 导出副本）为规范依据。不要把一般性编程建议、项目约定或个人习惯冒充 Epic 原文规定。
 
 - **适用**：`.h` / `.cpp`、`UCLASS`、`USTRUCT`、`UENUM`、`UINTERFACE`、`UFUNCTION`、`UPROPERTY`、Unreal C++ API、模块的 C++ 接口与实现。
 - **资产命名**：规划、命名或审查 UE Content 资产时，按需读取 [资产命名指南](references/asset-naming-guide.md)；纯资产命名任务不套用下方 C++ 工作流、强度标签或编译检查。资产命名与 C++ 标识符命名是不同规范。
 - **不单独触发**：纯 Blueprint 节点配置或美术调整且不涉及资产命名；若同时涉及 C++ 代码，仍对 C++ 部分应用本 Skill。
 - **分工**：职责划分、通信方式、数据组织、Content 目录和 C++ / Blueprint 分工由 `ue5-architecture` 负责；本 Skill 负责 C++ 规范与资产命名。
 
-## 规则优先级（与 Custom Instructions 保持一致）
+## 规则优先级（与插件规则 `rules/AGENTS.md` 保持一致）
 
 0. 编译器 / UHT / UBT 技术约束：不参与排序；用户或项目要求与之冲突时，说明原因并给出可行替代。
 1. 用户当前任务的明确要求。
@@ -28,10 +28,10 @@ description: "编写、修改、重构、Debug、Review 或解释 Unreal Engine 
 
 - 资产命名来源及默认前缀见 [资产命名指南](references/asset-naming-guide.md)；它是独立于 C++ Coding Standard 的推荐，不属于下方 Epic C++ 原文摘要。
 - 完整原文：[`references/Epic_CPP_Coding_Standard.md`](references/Epic_CPP_Coding_Standard.md)，原样副本，不要修改。
-- 中文参考：[Epic 官方 UE 5.8 中文文档](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine?application_version=5.8)。在线中文版未经核实与所附英文快照逐行一致；规则依据和行号仍以本地英文快照为准。
+- 中文参考：[Epic 官方 UE 5.9 中文文档](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine?application_version=5.9)。在线中文版未经核实与所附英文快照逐行一致；规则依据和行号仍以本地英文快照为准。
 - 默认只读本文件，不要为简单修改把 1,354 行原文全部读入上下文。
 - 遇到争议、例外、复杂代码，或要给出“符合 Epic 标准”的结论时，按下方索引的行号读取对应章节全文，不要只依赖速查摘要。
-- 原文是 UE5.8 时点的快照；与项目实际 UE 版本、引擎头文件、UHT 或编译器行为冲突时，先核实再说明区别。
+- 原文是 UE5.9 时点的快照（2026-12-24 核对同步：相对 UE5.8 正文规则无实质变更，仍为 C++20 基线且未收录 `TObjectPtr`，仅更新版本号及 `Physical Dependencies` 处 1 处措辞）；与项目实际 UE 版本、引擎头文件、UHT 或编译器行为冲突时，先核实再说明区别。
 - **规则文字优先于示例代码**。原文示例有笔误和旧 API，不要原样复制，例如：Range-Based For 示例的 `TFieldIterator<UProperty>`（UE5 反射属性已是 `FProperty`）、同节旧写法 `It.Key(), *It.Value()` 解引用写反、Const 示例的 `TArray<Int32>` 和缺少变量名的 `for (const FString& : StringArray)`。
 - **面向引擎代码的条款**（版权声明、`//@UE5` 标记、`UE::` namespace、平台目录）用于项目代码前先确认是否适用。版权声明只要求 Epic 对外发布的源文件首行写 `// Copyright Epic Games, Inc. All Rights Reserved.`，项目自建文件不需要这一行。
 
@@ -102,7 +102,7 @@ description: "编写、修改、重构、Debug、Review 或解释 Unreal Engine 
 - [应当] 不使用 structured binding。
 - [应当] 优先用 range-based for；只读遍历用 const 引用。
 - [应当] 用 `enum class` 取代旧式 namespace enum；`UPROPERTY` 直接用 enum class，不再用 `TEnumAsByte<>`。
-- [必须] 暴露给 Blueprint 的 enum 以 `uint8` 为底层类型（UE 5.8 UHT 对其他底层类型直接报错）。
+- [必须] 暴露给 Blueprint 的 enum 以 `uint8` 为底层类型（UE 5.8 / 5.9 UHT 对其他底层类型直接报错）。
 - [应当] Flag enum 定义值为 0 的 `None`，用 `ENUM_CLASS_FLAGS(EnumType)` 生成位运算符，并写成 `(Flags & EFlags::Flag1) != EFlags::None`。
 - [应当] 序列化、复制等宽度重要的数据用 `int32`、`uint8` 等显式宽度类型；宽度无关时可以用 `int`。
 - [禁止] 假设 `bool`、`TCHAR`、`PTRINT` 的大小。
@@ -157,8 +157,8 @@ description: "编写、修改、重构、Debug、Review 或解释 Unreal Engine 
 - [应当]（项目约定，替代原文 L104 对注释的要求）注释语言跟随用户在当前对话中使用的语言；用户另行指定时按指定。非英文注释中，UE 类型、API、宏、术语和代码标识符保留英文原文。只对新写和本次改动的注释生效，不批量翻译既有注释；标识符、`TEXT()` 字符串和日志文本不受本条影响。
 - [必须]（技术约束）`@param`、`@return` 等标签保持英文，`@param` 后的参数名与实际参数一致：编辑器据此生成 Blueprint Pin 提示（`ObjectTools.cpp`）。
 - [必须]（技术约束）注释含非 ASCII 字符时，源文件保存为 UTF-8：UBT 给 MSVC 传 `/utf-8`（`VCToolChain.cs`）。
-- [应当]（项目约定）紧贴 `UCLASS` / `USTRUCT` / `UENUM` / `UPROPERTY` / `UFUNCTION` 的注释会被 UHT 写成编辑器 ToolTip，只写面向调用者/设计师的职责与契约；内部设计取舍写在 `.cpp`，必须留在头文件时用 UHT 忽略的 `//~`。
-- [应当]（项目约定）类和 public / protected API 写职责注释，自解释的 override 和简单访问函数不强制写；函数体注释只在读者无法从代码看出原因时写“为什么”，例如 workaround 及其原因、执行顺序或生命周期依赖、性能取舍、为兼容 Blueprint / 已序列化数据保留的写法。
+- [应当]（项目约定）紧贴 `UCLASS` / `USTRUCT` / `UENUM` / `UPROPERTY` / `UFUNCTION` 的注释会被 UHT 写成编辑器 ToolTip，应保持简洁，只写面向调用者/设计师的职责与契约；内部设计取舍或教学性说明写在 `.cpp`，必须留在头文件时用 UHT 忽略的 `//~`。
+- [应当]（项目约定，与 `rules/AGENTS.md` 入门注释约定统一口径）类和 public / protected API 写职责注释；面向 C++ 入门读者时，优先在 `.cpp` 实现体内或头文件 `//~` 中补充**有信息量的详细解释性注释**（重点解释 UE 反射宏作用、对象生命周期/GC 所有权、执行顺序、workaround 原因、性能取舍或兼容 Blueprint/存档的缘由），不写逐行复述基础语法的废话注释（如 `// 给 i 加 1`）。
 
 ### 依赖、模块与 namespace（Physical Dependencies / Namespaces）
 
@@ -173,9 +173,9 @@ description: "编写、修改、重构、Debug、Review 或解释 Unreal Engine 
 
 ### 通用风格（General Style Issues）
 
-- [必须] 不允许变量遮蔽。UE 5.8 中 BuildSettingsVersion ≥ V2 的 Target 默认 `ShadowVariableWarningLevel = Error`，按编译问题处理。
+- [必须] 不允许变量遮蔽。UE 5.8 / 5.9 中 BuildSettingsVersion ≥ V2 的 Target 默认 `ShadowVariableWarningLevel = Error`，按编译问题处理。
 - [应当] 处理编译警告；确实无法解决时才用 `#pragma` 屏蔽，作为最后手段。
-- [必须] 字符串字面量总是用 `TEXT()` 包裹。已知例外：`UE_LOGFMT` 的格式串和字段名按其 API 使用普通字面量（见 UE 5.8 `Logging/StructuredLog.h`）。
+- [必须] 字符串字面量总是用 `TEXT()` 包裹。已知例外：`UE_LOGFMT` 的格式串和字段名按其 API 使用普通字面量（见 UE 5.8 / 5.9 `Logging/StructuredLog.h`）。
 - [应当] 不在循环中重复相同运算，把公共子表达式移到循环外；必要时用 static 避免跨调用的重复工作，如用字符串字面量构造 `FName`。
 - [应当] 复杂表达式拆成有描述性名字的中间变量，如 `const bool bIsPlayerDead = ...;`。
 - [应当] 调用处避免匿名字面量，改用说明含义的具名常量。
@@ -192,7 +192,7 @@ description: "编写、修改、重构、Debug、Review 或解释 Unreal Engine 
 ## 项目约定（非 Epic 原文）
 
 - 用用户的语言解释 C++/UE 语义；Unreal API、类名和技术术语保留英文（Actor、Component、Projectile 等），不生硬翻译。
-- 注释语言跟随用户语言，规则见“### 注释”中标注“项目约定”的条目（替代原文 L104 对注释的要求）。
+- 注释语言跟随用户语言，并在满足简洁 UHT ToolTip 的前提下提供面向 C++ 入门读者的详细机制/意图注释（不复述基础语法），规则见“### 注释”中标注“项目约定”的条目（替代原文 L104 对注释的要求）。
 - 断言（`check` / `ensure`）、日志（`UE_LOGFMT`）和失败可见性策略以 `ue5-architecture` 的 `references/ue5-implementation.md` 为准，不要标成 Epic 原文要求。
 - 项目还没有 C++ 模块时，不要自行新增；新增模块是项目级决策，先说明理由和成本，经用户确认后再执行（见 `ue5-architecture`）。
 
@@ -234,3 +234,13 @@ description: "编写、修改、重构、Debug、Review 或解释 Unreal Engine 
 - [ ] 没有无关的大范围格式化、无端抽象或多余 include。
 - [ ] 依据不明确的判断已按索引查阅原文；Review 结论标注了强度与章节。
 - [ ] 如实说明编译/测试结果，未验证的写明“未验证”。
+
+## 实践改进上报与持续迭代闭环
+
+在 C++ 编码、重构、Debug、Code Review 或资产命名实践中，若发现以下任一可改善项，**必须在回复末尾单列 `## Skill 与工具流程改进建议` 小节主动上报**（与同会话其他自定义 Skill 合并输出；无真实问题则省略，绝不硬凑）：
+
+- **规范与引擎版本演进**：Epic 官方文档随新 UE 版本更新、UHT/UBT/编译器新增限制或模块拆分（如头文件迁移）、或原文快照行号索引需同步刷新。
+- **摘要偏差与项目约定冲突**：速查规则与原文快照存在偏差，或本 Skill 内部/与 `rules/AGENTS.md` 的项目约定出现张力（例如注释详略尺度、新 API 推荐写法）。
+- **资产命名与跨 Skill 缺口**：`references/asset-naming-guide.md` 遗漏高频新资产前缀，或与 `ue5-architecture` / `unreal-workflow` 协作时出现职责模糊或流程绕路。
+
+**闭环要求**：每条注明「类型与涉及文件/章节、实测依据、可落地改法」；**未经用户同意不擅自修改插件或 Skill 文件**。经用户确认后，先备份受影响原文件至 `<backup-root>\<月份>月\<task>\<timestamp>\`，再实施最小精准更新并校验原文行号索引与链接，同时提醒是否同步本机源码仓库（如 `Antigravity-UE5-Skills`），并在下次 C++ / 命名实践中复验闭环。

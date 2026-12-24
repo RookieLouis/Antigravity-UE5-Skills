@@ -37,6 +37,14 @@
 - **删除旧 UDS**：关闭编辑器后离线删除；5.8 中用 Python 删除可能崩溃。
 - **快照范围**：迁移前后的快照除 BP 变量和默认值外，还要覆盖蒙太奇中的 AnimNotify 实例、关卡 Actor 实例和 Widget 树控件。
 
+## 项目实测（UE 5.9 增量，项目约定，非 Epic 原文）
+
+以下来自 UE 5.9 实战迁移与回归验证，面向 UE 5.9+ 项目迁移时重点核实：
+
+- **Cascade 粒子模块拆分（`CascadeRuntime`）**：UE 5.9 已将旧 Cascade（`Particles/ParticleSystem.h`、`UParticleSystem`、`SpawnEmitterAtLocation/Attached`）从 `Engine` 拆分到内置模块 `CascadeRuntime`。BP → C++ 迁移涉及旧 Cascade 粒子特效时，须在 `.Build.cs` 的 `PublicDependencyModuleNames` 中添加 `"CascadeRuntime"`，并改用 `#include "CascadeFunctionLibrary.h"` + `UCascadeFunctionLibrary::SpawnEmitter*`（而非 `UGameplayStatics::SpawnEmitter*`）。
+- **`USaveGame` 重命名与 `[CoreRedirects]` 避坑**：`UGameplayStatics::LoadGameFromMemory` 读取 `.sav` 头部 `SaveGameClassName` 时直接走 `UClass::TryFindTypeSlow` / `LoadObject`，**不会自动查询 `[CoreRedirects]`**。重命名或迁移 C++ `USaveGame` 子类后，应在自定义存档加载入口先读 `.sav` 头部类名，再通过 `FCoreRedirects::GetRedirectedName(ECoreRedirectFlags::Type_Class, FCoreRedirectObjectName(OldClassName))` 解析目标 `UClass`，反序列化成功后再静默回写升级 `.sav`，避免既有存档失效。
+- **C++ `uint8` / `UENUM` 桥接蓝图 `UserDefinedEnum`**：历史上增删过条目的 `UserDefinedEnum`，其内部名 `NewEnumeratorN` 后缀常与底层 `uint8` 索引不一致（例如 `0 = NewEnumerator1`、`1 = NewEnumerator0`）。任何跨 C++/BP 的枚举或字节互操作前，必须先实查该枚举的真实 `index / value / displayName` 映射表，禁止凭 `NewEnumeratorN` 编号猜测。
+
 ## 验收
 
 - 所有引用者编译无错误。

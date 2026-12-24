@@ -66,6 +66,14 @@
 
 依赖链与软引用加载的工程审查项见 [review-checklist.md](review-checklist.md) 的 A、D 节。
 
+## 现代 UE5 常用子系统选型边界（避免过度引入）
+
+| 子系统 | 推荐使用场景 | 何时不建议强行引入 |
+| --- | --- | --- |
+| **Enhanced Input** | 默认用于所有新输入系统：用 `InputAction` / `InputMappingContext` 数据资产隔离键位、Modifier、Trigger 与玩法命令，支持按状态（探索/UI/载具）动态切换 IMC | 仅做一次性调试快捷测试且项目尚未迁移的极小原型 |
+| **UMG ViewModel（MVVM）** | 多面板共享状态、复杂 HUD/背包/商城、需要把 UI 绑定与 Gameplay Authority 彻底解耦的中大型 UI | 只有 1～2 个静态文字/血条的极简 Widget（直接监听 Delegate 即可） |
+| **GAS（Gameplay Ability System）** | 需要多技能组合、冷却/消耗、Attribute 修改器与 Buff 叠加、GameplayTag 状态互斥/打断，或需要客户端预测的多人动作/RPG | 只有基础血量、简单射击或少量一次性交互的单机小游戏（用轻量 Component + DataAsset 更易维护） |
+
 ## 不建议的极端
 
 - “Blueprint 仅能放美术资源，任何逻辑都不能写”：阻碍快速迭代和原生工作流。

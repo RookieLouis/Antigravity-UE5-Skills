@@ -1,6 +1,6 @@
 # Content Directories：UE 内容目录组织
 
-本指南参考 [Tom Looman 的 Content Directories](https://tomlooman.com/unreal-engine-naming-convention-guide/#content-directories)，并结合 UE 5.8 官方文档。下表的目录名称和顺序完全按 Tom 的原表列出，描述包含补充说明；这不是 Epic 强制目录规范。
+本指南参考 [Tom Looman 的 Content Directories](https://tomlooman.com/unreal-engine-naming-convention-guide/#content-directories)，并结合 UE 5.8 / 5.9 官方文档。下表的目录名称和顺序完全按 Tom 的原表列出，描述包含补充说明；这不是 Epic 强制目录规范。
 
 ## 规划原则
 

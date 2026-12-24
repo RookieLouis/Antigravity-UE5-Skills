@@ -1,6 +1,6 @@
 # Naming Convention Guide：UE 资产命名
 
-参考 [Epic UE 5.8 Recommended Asset Naming Conventions](https://dev.epicgames.com/documentation/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects) 和 [Tom Looman Naming Convention Guide](https://tomlooman.com/unreal-engine-naming-convention-guide/)。两者都是推荐，部分前缀不同；用户明确要求及项目已有一致规范优先。此指南针对 Content 资产，不替代 C++ 标识符命名规则。
+参考 [Epic UE 5.8 / 5.9 Recommended Asset Naming Conventions](https://dev.epicgames.com/documentation/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects) 和 [Tom Looman Naming Convention Guide](https://tomlooman.com/unreal-engine-naming-convention-guide/)。两者都是推荐，部分前缀不同；用户明确要求及项目已有一致规范优先。此指南针对 Content 资产，不替代 C++ 标识符命名规则。
 
 ## 基本形式
 
