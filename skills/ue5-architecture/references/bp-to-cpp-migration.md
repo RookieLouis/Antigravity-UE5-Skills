@@ -44,6 +44,10 @@
 - **Cascade 粒子模块拆分（`CascadeRuntime`）**：UE 5.9 已将旧 Cascade（`Particles/ParticleSystem.h`、`UParticleSystem`、`SpawnEmitterAtLocation/Attached`）从 `Engine` 拆分到内置模块 `CascadeRuntime`。BP → C++ 迁移涉及旧 Cascade 粒子特效时，须在 `.Build.cs` 的 `PublicDependencyModuleNames` 中添加 `"CascadeRuntime"`，并改用 `#include "CascadeFunctionLibrary.h"` + `UCascadeFunctionLibrary::SpawnEmitter*`（而非 `UGameplayStatics::SpawnEmitter*`）。
 - **`USaveGame` 重命名与 `[CoreRedirects]` 避坑**：`UGameplayStatics::LoadGameFromMemory` 读取 `.sav` 头部 `SaveGameClassName` 时直接走 `UClass::TryFindTypeSlow` / `LoadObject`，**不会自动查询 `[CoreRedirects]`**。重命名或迁移 C++ `USaveGame` 子类后，应在自定义存档加载入口先读 `.sav` 头部类名，再通过 `FCoreRedirects::GetRedirectedName(ECoreRedirectFlags::Type_Class, FCoreRedirectObjectName(OldClassName))` 解析目标 `UClass`，反序列化成功后再静默回写升级 `.sav`，避免既有存档失效。
 - **C++ `uint8` / `UENUM` 桥接蓝图 `UserDefinedEnum`**：历史上增删过条目的 `UserDefinedEnum`，其内部名 `NewEnumeratorN` 后缀常与底层 `uint8` 索引不一致（例如 `0 = NewEnumerator1`、`1 = NewEnumerator0`）。任何跨 C++/BP 的枚举或字节互操作前，必须先实查该枚举的真实 `index / value / displayName` 映射表，禁止凭 `NewEnumeratorN` 编号猜测。
+- **UE 5.9 Reparent 零冲突原则与 `UDataAsset` 嵌套 `USTRUCT` 可编辑性**：
+  1. 为既有含大量 SCS 组件的蓝图（如角色、武器、拾取物）编写 C++ 父类时，构造函数不要重复 `CreateDefaultSubobject` 与既有蓝图 SCS 同名或同职责的 Mesh/Camera/Socket，改为在 `BeginPlay()` 自动发现并缓存既有组件（同时提供显式注册接口），可实现无损 Reparent。
+  2. `UDataAsset` / `UPrimaryDataAsset` 本身是资产实例而非蓝图 CDO；其内嵌配置 `USTRUCT` 的字段若标为 `EditDefaultsOnly`，在 Python 脚本构造结构体实例写入时会报 `cannot be edited on instances`。建议将嵌套 `USTRUCT` 内部字段标为 `EditAnywhere, BlueprintReadOnly`，由外层 `UDataAsset` 属性控制 `EditDefaultsOnly` 或 `EditAnywhere`。
+  3. 迁移旧输入映射至 UE 5.9 Enhanced Input 时，Python 批量构建 `UInputMappingContext` 必须同时写入 UE 5.9 新增的 `default_key_mappings`（`InputMappingContextMappingData`），仅写旧 `mappings` 字段会导致运行时映射缺失。
 
 ## 验收
 
