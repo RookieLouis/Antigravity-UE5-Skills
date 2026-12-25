@@ -48,6 +48,10 @@
   1. 为既有含大量 SCS 组件的蓝图（如角色、武器、拾取物）编写 C++ 父类时，构造函数不要重复 `CreateDefaultSubobject` 与既有蓝图 SCS 同名或同职责的 Mesh/Camera/Socket，改为在 `BeginPlay()` 自动发现并缓存既有组件（同时提供显式注册接口），可实现无损 Reparent。
   2. `UDataAsset` / `UPrimaryDataAsset` 本身是资产实例而非蓝图 CDO；其内嵌配置 `USTRUCT` 的字段若标为 `EditDefaultsOnly`，在 Python 脚本构造结构体实例写入时会报 `cannot be edited on instances`。建议将嵌套 `USTRUCT` 内部字段标为 `EditAnywhere, BlueprintReadOnly`，由外层 `UDataAsset` 属性控制 `EditDefaultsOnly` 或 `EditAnywhere`。
   3. 迁移旧输入映射至 UE 5.9 Enhanced Input 时，Python 批量构建 `UInputMappingContext` 必须同时写入 UE 5.9 新增的 `default_key_mappings`（`InputMappingContextMappingData`），仅写旧 `mappings` 字段会导致运行时映射缺失。
+- **依赖倒置拆环与 C++ `UGameInstanceSubsystem` / 多播委托桥接经验（UE 5.9）**：
+  1. 用 `UGameInstanceSubsystem` 承载跨关卡数据目录、全局设置变更广播与枪匠/UI 依赖倒置事件（如 `OnSettingsUpdated`、`OnPreviewPartLocationUpdated`）时，建议在子系统类上提供 `UFUNCTION(BlueprintPure, meta=(WorldContext="WorldContextObject")) static UMySubsystem* GetMySubsystem(const UObject* WorldContextObject);` 静态访问器，既便于蓝图图谱与自动化工具无歧义调用，也能以零反向硬引用切断 UI ↔ 玩法/拾取物循环依赖。
+  2. 将蓝图自定义事件迁移到 C++ `DECLARE_DYNAMIC_MULTICAST_DELEGATE`（含 `const FHitResult&` / `const FText&` 参数）时，需同步将蓝图回调参数切为 `const by ref`（对 `const FText&` 优先使用带 `bPassByReference + bIsConst` 的函数图避免 `No value will be returned by reference` 编译警告）；当原事件与绑定节点分处不同子图时，按「解绑旧委托 → 改签名 → 绑定新委托」三步推进。
+  3. 对高扇入 `BlueprintMacroLibrary` 的交互宏，将输入引脚从具体蓝图角色类（`Player_BP`）放宽为 C++ 基类（如 `AFPSPlayerCharacter`），再通过 C++ `UPlayerHUDWidget` 的 `BlueprintNativeEvent` 转发展示，可零改动兼容全部现有调用方并一举将该宏库移出强连通依赖环（SCC）。
 
 ## 验收
 
